@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Selamat Ulang Tahun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Musik Latar -->
+   <audio id="bgm" loop preload="auto"></audio>
+  <button id="bgm-toggle" class="bgm-btn" type="button" onclick="toggleBgm()" aria-label="Putar atau jeda musik latar" title="Musik Latar">
+    🎵
+  </button>
+
+  <!-- 1. LOCK SCREEN -->
+  <div id="lock-screen" class="screen active">
+    <div class="glass-card">
+      <div class="lock-icon">🔒</div>
+      <h1>Halo</h1>
+      <p class="lock-hint" id="lock-hint-text">Masukkan PIN</p>
+      <div class="pin-dots" id="pin-dots"></div>
+      <div class="keypad" id="keypad"></div>
+      <div id="pin-error" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- 2. GIFT BOX SCREEN -->
+  <div id="gift-screen" class="screen">
+    <span class="section-tag">Kejutan Kecil</span>
+    <h1 class="section-title" id="gift-title">Ada sesuatu buat kamu</h1>
+    <div class="gift-wrapper" id="gift-wrapper" role="button" tabindex="0" aria-label="Buka kotak hadiah" onclick="openGift()" onkeydown="if(event.key==='Enter'||event.key===' ')openGift()">
+      <div class="gift-lid"><div class="gift-bow">🎀</div></div>
+      <div class="gift-box"></div>
+    </div>
+    <p class="section-sub">Ketuk kotaknya untuk membuka hadiahnya.</p>
+    <button class="btn-primary" type="button" onclick="openGift()">Buka Sekarang</button>
+  </div>
+
+  <!-- 3. MAIN CONTENT -->
+  <main id="main-screen" class="screen">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="hero-badge" id="hero-date">19 Februari 2026</span>
+      <h1 id="hero-title">Selamat Ulang Tahun</h1>
+      <p id="hero-subtitle">Semoga hari ini penuh hal baik, tawa, dan momen berkesan yang selalu kamu harapkan.</p>
+      <a href="#bouquet" class="btn-primary btn-link">Mulai Jelajahi ↓</a>
+    </section>
+
+    <!-- Bouquet -->
+    <section id="bouquet">
+      <span class="section-tag">Buket Digital</span>
+      <h2 class="section-title">Pilih satu bunga</h2>
+      <p class="section-sub">Setiap bunga menyimpan pesan kecil yang ingin disampaikan hari ini.</p>
+      <div class="bouquet-grid" id="bouquet-grid"></div>
+      <div class="message-box" id="flower-message">Ketuk salah satu bunga di atas.</div>
+    </section>
+
+    <!-- Love Letter -->
+    <section id="letter">
+      <span class="section-tag">Surat Kecil</span>
+      <h2 class="section-title">Catatan di hari spesial</h2>
+      <div class="letter-card" id="letter-content"></div>
+    </section>
+
+    <!-- Memories -->
+    <section id="memories">
+      <span class="section-tag">Kenangan</span>
+      <h2 class="section-title">Potret cerita</h2>
+      <p class="section-sub">All <code>Memories.</code></p>
+      <div class="polaroid-grid" id="polaroid-grid"></div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline">
+      <span class="section-tag">Perjalanan</span>
+      <h2 class="section-title">Jejak langkah</h2>
+      <div class="timeline" id="timeline-list"></div>
+    </section>
+
+    <!-- Playlist -->
+    <section id="playlist">
+      <span class="section-tag">Playlist</span>
+      <h2 class="section-title">Daftar lagu</h2>
+      <p class="section-sub">Tekan tombol putar untuk memutar atau menjeda lagu.</p>
+      <div class="playlist" id="playlist-list"></div>
+    </section>
+
+    <!-- Grateful Jar -->
+    <section id="jar">
+      <span class="section-tag">Toples Catatan</span>
+      <h2 class="section-title">Catatan hal baik</h2>
+      <div class="jar-container">
+        <div class="jar-emoji" role="button" tabindex="0" aria-label="Ambil catatan dari toples" onclick="pickReason()" onkeydown="if(event.key==='Enter'||event.key===' ')pickReason()">🫙</div>
+        <div id="jar-note">Ketuk toplesnya untuk mengambil satu catatan…</div>
+        <button class="btn-primary" type="button" onclick="pickReason()">Ambil Catatan</button>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="closing">
+      <span class="section-tag">Penutup</span>
+      <h2>Semoga selalu bahagia</h2>
+      <p class="section-sub">Terima kasih sudah hadir dan membuat hari-hari lebih berwarna.</p>
+      <button class="btn-primary" type="button" onclick="launchConfetti()">Rayakan Lagi</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
